@@ -2,120 +2,266 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>فروشگاه عمده | سوپرمارکت آنلاین</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت | فروشگاه عمده</title>
   <link rel="stylesheet" href="styles.css" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <!-- Header -->
-  <header class="header">
-    <div class="header-top">
-      <div class="location">
-        <i class="ri-map-pin-line"></i>
-        <span>تهران، ارسال سریع</span>
-        <i class="ri-arrow-down-s-line"></i>
-      </div>
-      <div class="header-actions">
-        <i class="ri-notification-3-line"></i>
-      </div>
-    </div>
-
-    <div class="search-box">
-      <i class="ri-search-line"></i>
-      <input type="text" id="searchInput" placeholder="جستجو در فروشگاه عمده..." />
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="main">
-    <!-- Banner Slider -->
-    <section class="banner-slider">
-      <div class="banner active" style="background: linear-gradient(135deg, #e6123d, #ff4d6d);">
-        <div class="banner-content">
-          <h2>تخفیف ویژه مواد غذایی</h2>
-          <p>تا ۶۰٪ تخفیف روی محصولات منتخب</p>
-          <button class="banner-btn">مشاهده محصولات</button>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="ri-store-2-fill"></i>
+          <span>فروشگاه عمده</span>
         </div>
+        <button class="close-sidebar" id="closeSidebar"><i class="ri-close-line"></i></button>
       </div>
-    </section>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active" data-page="dashboard">
+          <i class="ri-dashboard-line"></i>
+          <span>داشبورد</span>
+        </a>
+        <a href="#" class="nav-link" data-page="products">
+          <i class="ri-shopping-bag-3-line"></i>
+          <span>محصولات</span>
+        </a>
+        <a href="#" class="nav-link" data-page="customers">
+          <i class="ri-user-line"></i>
+          <span>مشتریان</span>
+        </a>
+        <a href="#" class="nav-link" data-page="invoices">
+          <i class="ri-file-list-3-line"></i>
+          <span>فاکتورها</span>
+        </a>
+      </nav>
+    </aside>
 
-    <!-- Categories -->
-    <section class="categories">
-      <div class="section-header">
-        <h3>دسته‌بندی‌ها</h3>
-      </div>
-      <div class="categories-grid" id="categoriesGrid">
-        <!-- Categories will be injected by JS -->
-      </div>
-    </section>
+    <!-- Main -->
+    <div class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn"><i class="ri-menu-line"></i></button>
+        <h1 id="pageTitle">داشبورد</h1>
+        <div class="topbar-actions">
+          <span class="admin-badge"><i class="ri-shield-user-line"></i> مدیر</span>
+        </div>
+      </header>
 
-    <!-- Amazing Offers -->
-    <section class="offers">
-      <div class="section-header">
-        <h3>پیشنهادهای شگفت‌انگیز</h3>
-        <a href="#">مشاهده همه <i class="ri-arrow-left-s-line"></i></a>
-      </div>
-      <div class="products-scroll" id="offersProducts">
-        <!-- Products injected by JS -->
-      </div>
-    </section>
+      <!-- Dashboard Page -->
+      <section class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="ri-shopping-bag-3-line"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">تعداد محصولات</span>
+              <strong class="stat-value" id="statProducts">0</strong>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="ri-user-line"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">مشتریان ثبت‌نام‌شده</span>
+              <strong class="stat-value" id="statCustomers">0</strong>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="ri-file-list-3-line"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">تعداد فاکتورها</span>
+              <strong class="stat-value" id="statInvoices">0</strong>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="ri-money-dollar-circle-line"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">جمع کل فروش</span>
+              <strong class="stat-value" id="statRevenue">۰ تومان</strong>
+            </div>
+          </div>
+        </div>
 
-    <!-- Popular Products -->
-    <section class="popular">
-      <div class="section-header">
-        <h3>محصولات پرفروش</h3>
-        <a href="#">مشاهده همه <i class="ri-arrow-left-s-line"></i></a>
-      </div>
-      <div class="products-grid" id="popularProducts">
-        <!-- Products injected by JS -->
-      </div>
-    </section>
-  </main>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>آخرین فاکتورها</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>شماره</th>
+                    <th>مشتری</th>
+                    <th>مبلغ</th>
+                    <th>تاریخ</th>
+                  </tr>
+                </thead>
+                <tbody id="recentInvoicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>جدیدترین مشتریان</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نام</th>
+                    <th>موبایل</th>
+                    <th>جمع خرید</th>
+                  </tr>
+                </thead>
+                <tbody id="recentCustomersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <a href="#" class="nav-item active">
-      <i class="ri-home-5-fill"></i>
-      <span>خانه</span>
-    </a>
-    <a href="#" class="nav-item">
-      <i class="ri-apps-2-line"></i>
-      <span>دسته‌ها</span>
-    </a>
-    <a href="#" class="nav-item cart-nav">
-      <i class="ri-shopping-cart-2-line"></i>
-      <span>سبد خرید</span>
-      <span class="cart-badge" id="cartBadge">0</span>
-    </a>
-    <a href="#" class="nav-item">
-      <i class="ri-heart-line"></i>
-      <span>علاقه‌مندی</span>
-    </a>
-    <a href="#" class="nav-item">
-      <i class="ri-user-line"></i>
-      <span>حساب من</span>
-    </a>
-  </nav>
+      <!-- Products Page -->
+      <section class="page" id="page-products">
+        <div class="page-toolbar">
+          <div class="search-box">
+            <i class="ri-search-line"></i>
+            <input type="text" id="productSearch" placeholder="جستجوی محصول یا برند..." />
+          </div>
+          <button class="btn btn-primary" id="btnAddProduct">
+            <i class="ri-add-line"></i> افزودن محصول
+          </button>
+        </div>
 
-  <!-- Cart Sidebar -->
-  <div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-      <h3>سبد خرید</h3>
-      <button id="closeCart"><i class="ri-close-line"></i></button>
-    </div>
-    <div class="cart-items" id="cartItems">
-      <p class="empty-cart">سبد خرید شما خالی است</p>
-    </div>
-    <div class="cart-footer">
-      <div class="cart-total">
-        <span>جمع کل:</span>
-        <strong id="cartTotal">۰ تومان</strong>
-      </div>
-      <button class="checkout-btn">ادامه و پرداخت</button>
+        <div class="filter-brands" id="brandFilters"></div>
+
+        <div class="products-admin-grid" id="productsGrid"></div>
+      </section>
+
+      <!-- Customers Page -->
+      <section class="page" id="page-customers">
+        <div class="page-toolbar">
+          <div class="search-box">
+            <i class="ri-search-line"></i>
+            <input type="text" id="customerSearch" placeholder="جستجو با نام یا موبایل..." />
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>نام و نام خانوادگی</th>
+                  <th>موبایل</th>
+                  <th>آدرس</th>
+                  <th>تعداد خرید</th>
+                  <th>جمع کل خرید</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="customersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Invoices Page -->
+      <section class="page" id="page-invoices">
+        <div class="page-toolbar">
+          <div class="search-box">
+            <i class="ri-search-line"></i>
+            <input type="text" id="invoiceSearch" placeholder="جستجو با نام مشتری یا شماره فاکتور..." />
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>شماره فاکتور</th>
+                  <th>مشتری</th>
+                  <th>موبایل</th>
+                  <th>آدرس</th>
+                  <th>مبلغ کل</th>
+                  <th>تاریخ</th>
+                  <th>جزئیات</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
+
+  <!-- Modal: Add/Edit Product -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="productModalTitle">افزودن محصول</h3>
+        <button class="modal-close" data-close="productModal"><i class="ri-close-line"></i></button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-group">
+          <label>نام محصول</label>
+          <input type="text" id="productName" required placeholder="مثال: شیر کم‌چرب پگاه ۱ لیتری" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>برند</label>
+            <select id="productBrand" required></select>
+          </div>
+          <div class="form-group">
+            <label>دسته‌بندی</label>
+            <select id="productCategory" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>قیمت (تومان)</label>
+            <input type="number" id="productPrice" required min="0" />
+          </div>
+          <div class="form-group">
+            <label>درصد تخفیف</label>
+            <input type="number" id="productDiscount" min="0" max="100" value="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>آدرس تصویر (URL)</label>
+          <input type="url" id="productImage" placeholder="https://..." />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="productModal">انصراف</button>
+          <button type="submit" class="btn btn-primary">ذخیره محصول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Customer Detail -->
+  <div class="modal" id="customerModal">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="customerModalTitle">جزئیات مشتری</h3>
+        <button class="modal-close" data-close="customerModal"><i class="ri-close-line"></i></button>
+      </div>
+      <div id="customerDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Invoice Detail -->
+  <div class="modal" id="invoiceModal">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="invoiceModalTitle">جزئیات فاکتور</h3>
+        <button class="modal-close" data-close="invoiceModal"><i class="ri-close-line"></i></button>
+      </div>
+      <div id="invoiceDetailContent"></div>
+    </div>
+  </div>
+
   <div class="overlay" id="overlay"></div>
 
   <script src="app.js"></script>
