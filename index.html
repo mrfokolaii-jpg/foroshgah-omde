@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>فروشگاه عمده | سوپرمارکت آنلاین</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="location">
+        <i class="ri-map-pin-line"></i>
+        <span>تهران، ارسال سریع</span>
+        <i class="ri-arrow-down-s-line"></i>
+      </div>
+      <div class="header-actions">
+        <i class="ri-notification-3-line"></i>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <i class="ri-search-line"></i>
+      <input type="text" id="searchInput" placeholder="جستجو در فروشگاه عمده..." />
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Banner Slider -->
+    <section class="banner-slider">
+      <div class="banner active" style="background: linear-gradient(135deg, #e6123d, #ff4d6d);">
+        <div class="banner-content">
+          <h2>تخفیف ویژه مواد غذایی</h2>
+          <p>تا ۶۰٪ تخفیف روی محصولات منتخب</p>
+          <button class="banner-btn">مشاهده محصولات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+      <div class="section-header">
+        <h3>دسته‌بندی‌ها</h3>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Categories will be injected by JS -->
+      </div>
+    </section>
+
+    <!-- Amazing Offers -->
+    <section class="offers">
+      <div class="section-header">
+        <h3>پیشنهادهای شگفت‌انگیز</h3>
+        <a href="#">مشاهده همه <i class="ri-arrow-left-s-line"></i></a>
+      </div>
+      <div class="products-scroll" id="offersProducts">
+        <!-- Products injected by JS -->
+      </div>
+    </section>
+
+    <!-- Popular Products -->
+    <section class="popular">
+      <div class="section-header">
+        <h3>محصولات پرفروش</h3>
+        <a href="#">مشاهده همه <i class="ri-arrow-left-s-line"></i></a>
+      </div>
+      <div class="products-grid" id="popularProducts">
+        <!-- Products injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <i class="ri-home-5-fill"></i>
+      <span>خانه</span>
+    </a>
+    <a href="#" class="nav-item">
+      <i class="ri-apps-2-line"></i>
+      <span>دسته‌ها</span>
+    </a>
+    <a href="#" class="nav-item cart-nav">
+      <i class="ri-shopping-cart-2-line"></i>
+      <span>سبد خرید</span>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a>
+    <a href="#" class="nav-item">
+      <i class="ri-heart-line"></i>
+      <span>علاقه‌مندی</span>
+    </a>
+    <a href="#" class="nav-item">
+      <i class="ri-user-line"></i>
+      <span>حساب من</span>
+    </a>
+  </nav>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>سبد خرید</h3>
+      <button id="closeCart"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">سبد خرید شما خالی است</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>جمع کل:</span>
+        <strong id="cartTotal">۰ تومان</strong>
+      </div>
+      <button class="checkout-btn">ادامه و پرداخت</button>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
