@@ -1,13 +1,23 @@
 // ===================== تنظیمات API =====================
+// اولویت: config.js → در غیر این صورت همان دامنه /api
 
-const API = window.location.origin.includes('github.io')
-  ? 'http://localhost:3000/api'  // وقتی روی GitHub Pages است، بک‌اند محلی را صدا بزن
-  : '/api';
+const API =
+  (typeof window !== 'undefined' && window.FOROSHGAH_API) ||
+  (window.location.origin.includes('github.io') ? '' : '') ||
+  '/api';
+
+// اگر هنوز آدرس Worker ست نشده باشد، پیام راهنما می‌دهیم
+const API_READY = Boolean(window.FOROSHGAH_API) || !window.location.origin.includes('github.io');
 
 async function api(path, options = {}) {
+  if (!API || API === '') {
+    throw new Error(
+      'آدرس API تنظیم نشده. در فایل config.js مقدار FOROSHGAH_API را برابر آدرس Worker بگذارید.'
+    );
+  }
   const res = await fetch(API + path, {
     headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options
+    ...options,
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'خطای سرور');
@@ -34,7 +44,6 @@ const CATEGORIES = [
   'سایر'
 ];
 
-// کش موقت برای نمایش سریع
 let products = [];
 let customers = [];
 let invoices = [];
@@ -149,7 +158,6 @@ async function renderDashboard() {
       </tr>`;
     }).join('') || '<tr><td colspan="4" class="empty-state">فاکتوری وجود ندارد</td></tr>';
 
-    // جمع خرید هر مشتری از فاکتورها
     const spentMap = {};
     invList.forEach(inv => {
       spentMap[inv.customerId] = (spentMap[inv.customerId] || 0) + inv.total;
@@ -453,6 +461,8 @@ renderDashboard().catch(err => {
   document.getElementById('statProducts').textContent = '—';
   document.getElementById('statCustomers').textContent = '—';
   document.getElementById('statInvoices').textContent = '—';
-  document.getElementById('statRevenue').textContent = 'سرور متصل نیست';
-  console.error('برای اجرا: cd backend && npm install && npm start');
+  document.getElementById('statRevenue').textContent = 'API متصل نیست';
+  console.error(err);
+  console.info('راهنما: cd cloudflare && npm install && npm run db:create && npm run db:migrate && npm run deploy');
+  console.info('سپس آدرس Worker را در config.js بگذارید.');
 });
