@@ -1,72 +1,60 @@
-# فروشگاه عمده — پنل مدیریت + بک‌اند
+# فروشگاه عمده — پنل مدیریت + API کلادفلر
 
-اپلیکیشن **مدیریت فروشگاه عمده** با دیتابیس SQLite و API.
+پنل مدیریت فروشگاه عمده با بک‌اند روی **Cloudflare Workers + D1** (بدون VPS).
 
-## اجرا (بک‌اند + فرانت)
+## معماری
 
-نیاز به Node.js دارید.
+| بخش | نقش |
+|------|------|
+| پنل مدیریت (`index.html`) | افزودن محصول، قیمت، تخفیف، مشاهده مشتری و فاکتور |
+| API کلادفلر (`cloudflare/`) | ذخیره و همگام‌سازی آنلاین داده‌ها |
+| اپ مشتری (بعداً) | خواندن محصولات از همان API و ثبت سفارش |
+
+وقتی در پنل محصول را عوض می‌کنید، هر مشتری با باز کردن اپ (با اینترنت) لیست جدید را می‌گیرد.
+
+## راه‌اندازی سریع API (Cloudflare)
+
+راهنمای کامل: [cloudflare/README.md](cloudflare/README.md)
 
 ```bash
-cd backend
+cd cloudflare
 npm install
-npm start
+npx wrangler login
+npm run db:create
+# database_id را در wrangler.toml بگذارید
+npm run db:migrate
+npm run deploy
 ```
 
-سپس مرورگر را باز کنید:
+سپس در `config.js`:
 
+```js
+window.FOROSHGAH_API = 'https://foroshgah-omde-api.<حساب-شما>.workers.dev/api';
 ```
-http://localhost:3000
-```
 
-دیتابیس به‌صورت خودکار در `backend/data.db` ساخته می‌شود و داده نمونه هم درج می‌شود.
-
-## ساختار دیتابیس
-
-| جدول | توضیح |
-|------|--------|
-| `products` | محصولات (نام، برند، دسته، قیمت، تخفیف، عکس) |
-| `customers` | مشتریان (نام، نام‌خانوادگی، موبایل، آدرس) |
-| `invoices` | فاکتورها (مشتری، مبلغ کل، تاریخ) |
-| `invoice_items` | اقلام هر فاکتور |
-
-## API
-
-| متد | مسیر | توضیح |
-|-----|------|--------|
-| GET | `/api/stats` | آمار داشبورد |
-| GET | `/api/products` | لیست محصولات (`?brand=&search=`) |
-| POST | `/api/products` | افزودن محصول |
-| PUT | `/api/products/:id` | ویرایش محصول |
-| DELETE | `/api/products/:id` | حذف محصول |
-| GET | `/api/customers` | لیست مشتریان |
-| GET | `/api/customers/:id` | جزئیات + تاریخچه خرید |
-| POST | `/api/customers` | ثبت مشتری |
-| GET | `/api/invoices` | لیست فاکتورها |
-| GET | `/api/invoices/:id` | جزئیات فاکتور |
-| POST | `/api/invoices` | ثبت فاکتور جدید |
-
-## ساختار پروژه
+## ساختار
 
 ```
 foroshgah-omde/
-├── index.html
+├── index.html          # پنل مدیریت
 ├── styles.css
 ├── app.js
-├── backend/
-│   ├── package.json
-│   ├── server.js
-│   ├── db.js
-│   └── data.db          (بعد از اجرا ساخته می‌شود)
-└── README.md
+├── config.js           # آدرس API
+├── cloudflare/
+│   ├── src/index.js    # Worker API
+│   ├── schema.sql      # جداول D1
+│   ├── wrangler.toml
+│   └── README.md
+└── backend/            # نسخه قدیمی Node (اختیاری)
 ```
 
 ## امکانات پنل
 
 - داشبورد آمار فروش
-- مدیریت محصولات با برند و دسته‌بندی
+- مدیریت محصولات با برند و دسته‌بندی ایرانی
 - لیست مشتریان و تاریخچه خرید
-- مشاهده فاکتورها با جزئیات
+- مشاهده فاکتورها
 
 ---
 
-تکنولوژی: Node.js · Express · SQLite (better-sqlite3)
+تکنولوژی: Cloudflare Workers · D1 (SQLite) · HTML/CSS/JS
