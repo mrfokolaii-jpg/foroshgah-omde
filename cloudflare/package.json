@@ -1,0 +1,15 @@
+{
+  "name": "foroshgah-omde-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create foroshgah-omde-db",
+    "db:migrate": "wrangler d1 execute foroshgah-omde-db --file=./schema.sql",
+    "db:migrate:local": "wrangler d1 execute foroshgah-omde-db --local --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}
